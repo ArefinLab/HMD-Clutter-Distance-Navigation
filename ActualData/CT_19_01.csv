@@ -1,0 +1,9 @@
+Scene Name,Distance Traveled,Time Taken,Average Speed,Obstacle Details,Island Hits,Near Obstacle,Far Obstacle,Near Island,Far Island,Environment,Display,OpticalDistance,Scene ID,User ID,Round,Obstacle Hits,MentalDemand,PhysicalDemand,TemporalDemand,Performance,Effort,Frustration
+LE_LD_02 1,602.5883,139.8075,500,WoodenBarrel = 1;,0,0,0,1,1,Low,Low,2,1,19,1,1,5,1,10,11,5,4
+HE_HD_02 7,475.0809,101.9153,500,,0,0,0,1,3,High,High,2,7,19,1,0,10,3,7,9,12,5
+LE_HD_02 3,497.2312,78.87451,500,,0,0,0,0,0,Low,High,2,3,19,1,0,7,2,4,14,7,3
+HE_LD_02 5,516.8847,90.66211,500,,0,0,0,0,2,High,Low,2,5,19,1,0,4,2,3,13,4,2
+HE_HD_10 8,479.5785,66.49548,500,,1,0,0,1,2,High,High,10,8,19,1,0,6,2,2,13,8,5
+LE_HD_10 4,502.0839,75.59839,500,,0,0,0,0,0,Low,High,10,4,19,1,0,7,2,3,14,3,3
+HE_LD_10 6,497.8709,72.61011,500,,0,0,0,0,3,High,Low,10,6,19,1,0,3,1,3,15,3,2
+LE_LD_10 2,529.6465,89.98376,500,,1,0,0,1,2,Low,Low,10,2,19,1,0,5,1,4,10,10,6

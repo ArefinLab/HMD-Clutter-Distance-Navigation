@@ -1,0 +1,9 @@
+Scene Name,Distance Traveled,Time Taken,Average Speed,Obstacle Details,Island Hits,Near Obstacle,Far Obstacle,Near Island,Far Island,Environment,Display,OpticalDistance,Scene ID,User ID,Round,Obstacle Hits,MentalDemand,PhysicalDemand,TemporalDemand,Performance,Effort,Frustration
+LE_LD_10 2,496.6726,64.63138,500,,0,0,0,0,1,Low,Low,10,2,1,2,0,1,1,5,21,10,1
+HE_LD_10 6,502.1247,66.17216,500,,0,0,0,2,3,High,Low,10,6,1,2,0,1,1,5,20,8,1
+LE_HD_10 4,497.3594,64.40109,500,,0,0,0,0,0,Low,High,10,4,1,2,0,1,1,5,20,5,1
+LE_LD_02 1,511.6129,84.05084,500,,1,0,0,1,1,Low,Low,2,1,1,2,0,5,1,8,10,13,10
+HE_HD_02 7,470.177,62.95557,500,,0,0,0,0,2,High,High,2,7,1,2,0,1,1,6,21,8,1
+HE_LD_02 5,544.7311,71.23602,500,Spotlight_Prefab Variant(Clone):1,0,1,1,1,2,High,Low,2,5,1,2,1,1,1,5,21,7,1
+HE_HD_10 8,469.14,61.20898,500,,0,0,0,0,0,High,High,10,8,1,2,0,1,1,5,21,8,1
+LE_HD_02 3,503.6391,68.13062,500,,0,0,0,0,0,Low,High,2,3,1,2,0,1,1,5,20,10,1

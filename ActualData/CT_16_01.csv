@@ -1,0 +1,9 @@
+Scene Name,Distance Traveled,Time Taken,Average Speed,Obstacle Details,Island Hits,Near Obstacle,Far Obstacle,Near Island,Far Island,Environment,Display,OpticalDistance,Scene ID,User ID,Round,Obstacle Hits,MentalDemand,PhysicalDemand,TemporalDemand,Performance,Effort,Frustration
+HE_HD_10 8,467.6092,120.1655,500,,0,0,0,1,3,High,High,10,8,16,1,0,2,4,5,20,2,2
+HE_LD_10 6,694.3215,115.1888,500,,0,0,0,1,4,High,Low,10,6,16,1,0,7,6,8,7,8,8
+LE_HD_02 3,504.0027,85.48383,500,,0,0,0,0,0,Low,High,2,3,16,1,0,2,2,3,5,2,1
+LE_LD_10 2,598.7084,126.5594,500,CeilingTubeLight_01_Prefab Variant(Clone):1,0,1,1,0,0,Low,Low,10,2,16,1,1,4,3,5,5,3,3
+LE_LD_02 1,625.465,98.66797,500,,0,0,0,0,0,Low,Low,2,1,16,1,0,5,5,8,8,4,8
+HE_HD_02 7,466.6237,69.58167,500,,0,0,0,2,4,High,High,2,7,16,1,0,4,5,5,5,6,3
+HE_LD_02 5,637.2377,100.1132,500,,0,0,0,2,4,High,Low,2,5,16,1,0,10,9,8,7,8,8
+LE_HD_10 4,502.9196,78.97205,500,,0,0,0,0,0,Low,High,10,4,16,1,0,6,6,6,8,5,5

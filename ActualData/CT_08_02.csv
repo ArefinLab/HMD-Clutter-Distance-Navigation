@@ -1,0 +1,9 @@
+Scene Name,Distance Traveled,Time Taken,Average Speed,Obstacle Details,Island Hits,Near Obstacle,Far Obstacle,Near Island,Far Island,Environment,Display,OpticalDistance,Scene ID,User ID,Round,Obstacle Hits,MentalDemand,PhysicalDemand,TemporalDemand,Performance,Effort,Frustration
+LE_HD_10 4,563.3721,82.62738,500,,0,0,0,0,0,Low,High,10,4,8,2,0,2,2,2,17,3,2
+LE_HD_02 3,518.3346,75.07985,500,,0,0,0,0,0,Low,High,2,3,8,2,0,2,2,2,20,4,2
+LE_LD_10 2,570.1603,86.2399,500,,0,0,0,0,0,Low,Low,10,2,8,2,0,2,2,2,20,2,2
+HE_LD_02 5,566.3519,91.10687,500,,0,0,0,0,0,High,Low,2,5,8,2,0,2,2,2,19,2,2
+HE_LD_10 6,639.212,106.0191,500,,0,0,0,0,4,High,Low,10,6,8,2,0,3,2,2,18,3,2
+HE_HD_02 7,563.1347,108.3672,500,Wooden_Platform_400x200_01_Prefab Variant(Clone):1,0,1,1,1,5,High,High,2,7,8,2,1,3,2,2,17,3,2
+HE_HD_10 8,472.1328,64.19153,500,,0,0,0,0,0,High,High,10,8,8,2,0,2,2,2,21,2,2
+LE_LD_02 1,538.6656,79.72864,500,,0,0,0,0,0,Low,Low,2,1,8,2,0,2,2,2,21,2,2

@@ -1,0 +1,9 @@
+Scene Name,Distance Traveled,Time Taken,Average Speed,Obstacle Details,Island Hits,Near Obstacle,Far Obstacle,Near Island,Far Island,Environment,Display,OpticalDistance,Scene ID,User ID,Round,Obstacle Hits,MentalDemand,PhysicalDemand,TemporalDemand,Performance,Effort,Frustration
+HE_HD_02 7,513.2405,159.3605,500,,0,0,0,1,2,High,High,2,7,18,1,0,5,1,1,20,1,1
+LE_LD_10 2,560.9067,117.0999,500,,2,0,0,2,2,Low,Low,10,2,18,1,0,1,1,1,20,1,10
+HE_LD_02 5,545.3398,85.4657,500,,0,0,0,1,2,High,Low,2,5,18,1,0,1,1,1,20,1,1
+HE_LD_10 6,533.8953,81.51862,500,,0,0,0,2,3,High,Low,10,6,18,1,0,1,1,1,21,1,1
+LE_HD_02 3,490.5052,72.13947,500,,0,0,0,0,0,Low,High,2,3,18,1,0,1,1,1,20,1,1
+LE_LD_02 1,545.6572,129.7656,500,,3,0,0,3,3,Low,Low,2,1,18,1,0,1,1,1,19,1,15
+HE_HD_10 8,587.6331,82.92883,500,,1,0,0,1,1,High,High,10,8,18,1,0,1,1,1,20,1,1
+LE_HD_10 4,603.5687,104.7797,500,,1,0,1,1,2,Low,High,10,4,18,1,0,1,1,1,19,1,5

@@ -1,0 +1,9 @@
+Scene Name,Distance Traveled,Time Taken,Average Speed,Obstacle Details,Island Hits,Near Obstacle,Far Obstacle,Near Island,Far Island,Environment,Display,OpticalDistance,Scene ID,User ID,Round,Obstacle Hits,MentalDemand,PhysicalDemand,TemporalDemand,Performance,Effort,Frustration
+LE_LD_10 2,505.9158,66.23905,500,CeilingTubeLight_01_Prefab Variant(Clone):1,0,1,1,0,1,Low,Low,10,2,13,2,1,5,5,5,20,5,1
+LE_HD_02 3,502.9895,69.18491,500,,0,0,0,0,0,Low,High,2,3,13,2,0,10,10,5,20,10,5
+LE_HD_10 4,495.0551,66.28534,500,,0,0,0,0,0,Low,High,10,4,13,2,0,8,10,5,15,10,3
+HE_LD_10 6,558.7265,72.41525,500,,1,0,0,2,2,High,Low,10,6,13,2,0,15,15,5,20,5,2
+HE_HD_10 8,601.6425,78.84167,500,,1,0,0,2,2,High,High,10,8,13,2,0,15,15,5,18,10,2
+HE_LD_02 5,518.5552,67.43701,500,,1,0,0,1,4,High,Low,2,5,13,2,0,5,10,5,20,10,2
+HE_HD_02 7,463.2934,60.56836,500,,1,0,0,2,2,High,High,2,7,13,2,0,5,5,5,20,5,2
+LE_LD_02 1,544.8285,89.31152,500,Wooden_Platform_200x100_01_Prefab Variant(Clone):3;Wooden_Platform_400x200_01_Prefab Variant(Clone):1,1,5,4,1,1,Low,Low,2,1,13,2,4,3,3,5,5,5,2

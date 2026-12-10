@@ -1,0 +1,1098 @@
+---
+title: "HMD-Clutter-Distance"
+format: html
+editor: visual
+---
+
+#Adding Packages
+
+```{r setup, include=FALSE}
+
+# 4.5 looks good sometimes; 3.5 (sometimes 2.5) better on Retina display
+knitr::opts_chunk$set(echo=TRUE, cache=TRUE, fig.asp=0.65, 
+  fig.width=6.5, comment="")
+# Data science package
+require(tidyverse)
+require(data.table)
+library(ggplot2)
+library(modelr)
+library(dplyr)
+library(ggpubr)
+require(RColorBrewer)
+require(ez)
+library("readxl")
+require(egg)
+require(rstatix)
+require(readxl)
+# Inferential statistics package (F-tests, t-tests)
+require(rstatix)
+require(modelr)
+require(sjPlot)
+require(ARTool)
+options(tibble.print_max=8, tibble.print_min=3, tibble.width=Inf)
+
+gray <- "gray45" # Default shade of gray
+red <- "#E41A1C" # red
+red <- "dodgerblue3" # red
+red <- "red3" # red
+text_size <- 20
+fig_width <- 7.5
+fig_asp <- .65
+
+# Default theme and settings
+theme_set(theme_bw(base_size = text_size)) 
+theme_update(
+    panel.spacing = unit(0, "pt"),
+    legend.text.align = 0,
+    legend.margin = margin(),
+    legend.box.spacing = unit(4, "pt"),
+    plot.title = element_text(size = text_size),
+    legend.position = "top",
+    legend.justification = "left",
+    strip.text = element_text(margin = unit(rep(2, 4), "pt")),
+    plot.margin = unit(c(0, 0, 0, 0), "points"),
+)
+
+```
+
+# Importing the data
+
+```{r}
+CT_01_01 <- read.table ( "../ActualData/CT_01_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_01_02 <- read.table ( "../ActualData/CT_01_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_02_01 <- read.table ( "../ActualData/CT_02_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_02_02 <- read.table ( "../ActualData/CT_02_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_03_01 <- read.table ( "../ActualData/CT_03_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_03_02 <- read.table ( "../ActualData/CT_03_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_04_01 <- read.table ( "../ActualData/CT_04_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_04_02 <- read.table ( "../ActualData/CT_04_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_05_01 <- read.table ( "../ActualData/CT_05_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_05_02 <- read.table ( "../ActualData/CT_05_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_06_01 <- read.table ( "../ActualData/CT_06_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_06_02 <- read.table ( "../ActualData/CT_06_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_07_01 <- read.table ( "../ActualData/CT_07_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_07_02 <- read.table ( "../ActualData/CT_07_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_08_01 <- read.table ( "../ActualData/CT_08_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_08_02 <- read.table ( "../ActualData/CT_08_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_09_01 <- read.table ( "../ActualData/CT_09_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_09_02 <- read.table ( "../ActualData/CT_09_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_10_01 <- read.table ( "../ActualData/CT_10_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_10_02 <- read.table ( "../ActualData/CT_10_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_11_01 <- read.table ( "../ActualData/CT_11_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_11_02 <- read.table ( "../ActualData/CT_11_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_12_01 <- read.table ( "../ActualData/CT_12_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_12_02 <- read.table ( "../ActualData/CT_12_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_13_01 <- read.table ( "../ActualData/CT_13_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_13_02 <- read.table ( "../ActualData/CT_13_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_14_01 <- read.table ( "../ActualData/CT_14_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_14_02 <- read.table ( "../ActualData/CT_14_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_15_01 <- read.table ( "../ActualData/CT_15_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_15_02 <- read.table ( "../ActualData/CT_15_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_16_01 <- read.table ( "../ActualData/CT_16_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_16_02 <- read.table ( "../ActualData/CT_16_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_17_01 <- read.table ( "../ActualData/CT_17_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_17_02 <- read.table ( "../ActualData/CT_17_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_18_01 <- read.table ( "../ActualData/CT_18_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_18_02 <- read.table ( "../ActualData/CT_18_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_19_01 <- read.table ( "../ActualData/CT_19_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_19_02 <- read.table ( "../ActualData/CT_19_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_20_01 <- read.table ( "../ActualData/CT_20_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_20_02 <- read.table ( "../ActualData/CT_20_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_21_01 <- read.table ( "../ActualData/CT_21_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_21_02 <- read.table ( "../ActualData/CT_21_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_22_01 <- read.table ( "../ActualData/CT_22_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_22_02 <- read.table ( "../ActualData/CT_22_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_23_01 <- read.table ( "../ActualData/CT_23_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_23_02 <- read.table ( "../ActualData/CT_23_02.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_24_01 <- read.table ( "../ActualData/CT_24_01.csv", header = TRUE, sep = ",", fill = TRUE)
+CT_24_02 <- read.table ( "../ActualData/CT_24_02.csv", header = TRUE, sep = ",", fill = TRUE)
+
+
+total_data <- rbind(CT_01_01, CT_01_02, CT_02_01, CT_02_02, CT_03_01, CT_03_02, CT_04_01, CT_04_02, CT_05_01, CT_05_02, CT_06_01, CT_06_02, CT_07_01, CT_07_02, CT_08_01, CT_08_02, CT_09_01, CT_09_02, CT_10_01, CT_10_02, CT_11_01, CT_11_02, CT_12_01, CT_12_02, CT_13_01, CT_13_02, CT_14_01, CT_14_02, CT_15_01, CT_15_02, CT_16_01, CT_16_02, CT_17_01, CT_17_02, CT_18_01, CT_18_02, CT_19_01, CT_19_02, CT_20_01, CT_20_02, CT_21_01, CT_21_02, CT_22_01, CT_22_02, CT_23_01, CT_23_02, CT_24_01, CT_24_02)
+total_data
+```
+
+## Tidy Data
+
+```{r}
+options(digits=7)  
+
+tidy_data <-
+rename(total_data, subj = User.ID, rep = Round, condition = Scene.ID, DistanceTraveled = Distance.Traveled,
+       ObstacleHits = Obstacle.Hits, IslandHits = Island.Hits, Time = Time.Taken, Time = Time.Taken )
+
+tidy_data = tidy_data %>%
+  mutate(totalHits = ObstacleHits + IslandHits) %>% # Obstacle + Island Hits
+  mutate(totalAvoidance = 100 - totalHits) %>% # 100 - Obstacle + Island Hits
+  # total hits is the part of near proximity
+  mutate(nearProximity = Near.Obstacle + Near.Island) %>% # Near Obstacle + Near Island Hits
+  mutate(nearProximityAvoidance = 100 - nearProximity) %>% # 100 - Near Obstacle + Near Island Hits
+  mutate(farProximity = Far.Obstacle + Far.Island) %>%
+  mutate(farObstacle = Far.Obstacle) %>%
+  mutate(farIsland = Far.Island) %>%
+  mutate(Experiment = "EXP2")
+tidy_data
+
+#tidy_data$subj <- factor( tidy_data$subj)
+tidy_data$condition <- factor( tidy_data$condition)
+tidy_data$Environment <- factor( tidy_data$Environment)
+tidy_data$Display <- factor( tidy_data$Display)
+tidy_data$OpticalDistance <- factor( tidy_data$OpticalDistance)
+tidy_data$Experiment <- factor ( tidy_data$Experiment)
+
+
+tidy_data
+```
+
+#Outlier Time
+
+```{r}
+# Finding Median
+median(tidy_data$Time)
+
+## What participant was outlier
+tidy_data$Time[tidy_data$Time > 200]
+
+tidy_data[which(tidy_data$Time > 200),]
+tidy_data[which(tidy_data$Time > 200),3] = median(tidy_data$Time)
+
+tidy_data$Time[tidy_data$Time > 200]
+```
+
+#Outlier Distance Traveled
+
+```{r}
+############## Distance Traveled
+
+## Finding Median
+median(tidy_data$DistanceTraveled)
+
+## What participant was outlier
+tidy_data$DistanceTraveled[tidy_data$DistanceTraveled > 1000]
+
+tidy_data[which(tidy_data$DistanceTraveled > 1000),]
+tidy_data[which(tidy_data$DistanceTraveled > 1000),2] = median(tidy_data$DistanceTraveled)
+
+tidy_data$DistanceTraveled[tidy_data$DistanceTraveled > 1000]
+```
+
+# Outlier Proximity
+
+```{r}
+################## ### Proximity Entry
+## Finding Median
+median(tidy_data$farProximity)
+
+## What participant was outlier
+tidy_data$farProximity[tidy_data$farProximity > 10]
+
+tidy_data[which(tidy_data$farProximity > 10),]
+tidy_data[which(tidy_data$farProximity > 10),28] = median(tidy_data$farProximity)
+
+tidy_data$farProximity[tidy_data$farProximity > 10]
+```
+
+```{r}
+############## Island Entry
+tidy_data
+
+## Finding Median
+median(tidy_data$farIsland)
+
+## What participant was outlier
+tidy_data$farIsland[tidy_data$farIsland > 7]
+
+tidy_data[which(tidy_data$farIsland > 7),]
+tidy_data[which(tidy_data$farIsland > 7),30] = median(tidy_data$farIsland)
+
+tidy_data$farIsland[tidy_data$farIsland > 7]
+
+```
+
+```{r}
+############## Obstacle Entry
+tidy_data
+
+# Finding Median
+median(tidy_data$farObstacle)
+
+## What participant was outlier
+tidy_data$farObstacle[tidy_data$farObstacle > 4]
+
+tidy_data[which(tidy_data$farObstacle > 4),]
+#tidy_data[which(tidy_data$farObstacle > 4),] = median(tidy_data$farObstacle)
+
+tidy_data$farObstacle[tidy_data$farObstacle > 4]
+
+```
+
+## Test for normality of Data
+
+```{r}
+TimeDistribution <- tidy_data%>%
+  ggplot(aes(x = Time)) +
+  geom_histogram ()
+TimeDistribution
+
+DistanceDistribution <- tidy_data%>%
+  ggplot(aes(x = DistanceTraveled)) +
+  geom_histogram ()
+DistanceDistribution
+
+ProximityDistribution <- tidy_data%>%
+  ggplot(aes(x = farProximity)) +
+  geom_histogram ()
+ProximityDistribution
+
+```
+
+```{r}
+tidy_data
+
+## Log transforms
+tidy_data_Main = tidy_data %>%
+  mutate(totalAvoidanceLog = log(totalAvoidance)) %>%
+  mutate(totalHitsLog = log(totalHits)) %>%
+  mutate(TimeLog = log(Time)) %>%
+  mutate(DistanceTraveledLog = log(DistanceTraveled)) %>%
+  mutate(nearProximityAvoidanceLog = log(nearProximityAvoidance))
+tidy_data_Main
+
+tidy_data_Main[tidy_data_Main$farProximity == 0,28] = 0.5
+
+tidy_data_Main[tidy_data_Main$farObstacle == 0,29] = 0.5
+tidy_data_Main[tidy_data_Main$farIsland == 0,30] = 0.5
+
+tidy_data_Main = tidy_data_Main %>%
+  mutate(farProximityLog = log (farProximity)) %>%
+  mutate(farObstacleLog = log (farObstacle)) %>%
+  mutate(farIslandLog = log (farIsland))
+tidy_data_Main
+
+```
+
+## Summary Stats: over subject
+
+Compute summary stats; summarize over participant.
+
+```{r}
+D_sub <- tidy_data_Main |> 
+  group_by(subj, condition, Environment, Display, OpticalDistance) |> 
+  summarize(
+    N = n(),
+    M_DistanceTraveled = mean (DistanceTraveled), # Distance
+    M_Time = mean (Time), # Completion Time
+    M_totalHits = mean (totalHits), # Total Hits
+    M_ObstacleHits = mean (ObstacleHits), # Obstacle Hits
+    M_IslandHits = mean (IslandHits), # Island Hits
+    M_nearProximity = mean (nearProximity), # Near Proximity (obstacle + island)
+    M_farProximity = mean (farProximity), # Far Proximity (obstacle + island)
+    
+    M_totalAvoidance = mean (totalAvoidance), # totalAvoidance
+    M_nearProximityAvoidance = mean (nearProximityAvoidance), # nearProximityAvoidanceLog
+    
+    
+    M_DistanceTraveledLog = mean(DistanceTraveledLog),
+    
+    M_totalAvoidanceLog = mean (totalAvoidanceLog), # totalAvoidanceLog
+    M_TimeLog = mean (TimeLog), # TimeLog
+    M_nearProximityAvoidanceLog = mean (nearProximityAvoidanceLog), # nearProximityAvoidanceLog
+    
+    M_farProximityLog = mean(farProximityLog),
+    
+    M_farObstacles = mean (farObstacle), # Far Obstacles
+    M_farIslands = mean (farIsland), # Far Islands
+    
+    M_farObstaclesLog = mean (farObstacleLog), # Far Obstacles
+    M_farIslandsLog = mean (farIslandLog) # Far Islands
+    
+    
+  ) |> 
+  ungroup()
+D_sub
+
+```
+
+## Summary Stats
+
+Summarize over condition, Environment, Display, OpticalDistance
+
+```{r}
+D_graph <- D_sub |> 
+  group_by(condition, Environment, Display, OpticalDistance) |> 
+  summarize(
+    N = n(),
+    
+    # Distance Traveled
+    MM_DistanceTraveled = mean (M_DistanceTraveled, na.rm = TRUE), 
+    SD_DistanceTraveled = sd(M_DistanceTraveled, na.rm = TRUE),
+    SE_DistanceTraveled = SD_DistanceTraveled / sqrt(N), 
+    
+    # Completion Time
+    MM_Time = mean (M_Time, na.rm = TRUE), 
+    SD_Time = sd(M_Time, na.rm = TRUE),
+    SE_Time = SD_Time / sqrt(N),
+    
+    # Total Hits (Obstacle + Islands)
+    MM_totalHits = mean (M_totalHits, na.rm = TRUE), 
+    # MM_totalHitsLog = mean (M_totalHitsLog, na.rm = TRUE), 
+    SD_totalHits = sd(M_totalHits, na.rm = TRUE),
+    SE_totalHits = SD_totalHits / sqrt(N),
+  
+    
+    
+    # Total Avoidance (Obstacle + Islands)
+    MM_totalAvoidance = mean (M_totalAvoidance, na.rm = TRUE), 
+    # MM_totalHitsLog = mean (M_totalHitsLog, na.rm = TRUE), 
+    SD_totalAvoidance = sd(M_totalAvoidance, na.rm = TRUE),
+    SE_totalAvoidance = SD_totalAvoidance / sqrt(N),
+    
+    
+    # Obstacle Hits
+    MM_ObstacleHits = mean (M_ObstacleHits, na.rm = TRUE), 
+    SD_ObstacleHits = sd(M_ObstacleHits, na.rm = TRUE),
+    SE_ObstacleHits = SD_ObstacleHits / sqrt(N),
+    
+    # Island Hits
+    MM_IslandHits = mean (M_IslandHits, na.rm = TRUE), 
+    SD_IslandHits = sd(M_IslandHits, na.rm = TRUE),
+    SE_IslandHits = SD_IslandHits / sqrt(N),
+    
+    # Near Proximity
+    MM_nearProximity = mean (M_nearProximity, na.rm = TRUE), 
+    SD_nearProximity = sd(M_nearProximity, na.rm = TRUE),
+    SE_nearProximity = SD_nearProximity/ sqrt(N),
+    
+    # Near Proximity Avoidance
+    MM_nearProximityAvoidance = mean (M_nearProximityAvoidance, na.rm = TRUE), 
+    SD_nearProximityAvoidance = sd(M_nearProximityAvoidance, na.rm = TRUE),
+    SE_nearProximityAvoidance = SD_nearProximityAvoidance/ sqrt(N),
+    
+    # Far Proximity
+    MM_farProximity = mean (M_farProximity, na.rm = TRUE), 
+    SD_farProximity = sd(M_farProximity, na.rm = TRUE),
+    SE_farProximity = SD_farProximity / sqrt(N),
+    
+    # Far Proximity Log
+    MM_farProximityLog = mean (M_farProximityLog, na.rm = TRUE), 
+    SD_farProximityLog = sd(M_farProximityLog, na.rm = TRUE),
+    SE_farProximityLog = SD_farProximityLog / sqrt(N),
+    
+    # Far Obstacles
+    MM_farObstacles = mean (M_farObstacles, na.rm = TRUE), 
+    SD_farObstacles = sd(M_farObstacles, na.rm = TRUE),
+    SE_farObstacles = SD_farObstacles / sqrt(N),
+    
+    # Far Islands
+    MM_farIslands = mean (M_farIslands, na.rm = TRUE), 
+    SD_farIslands = sd(M_farIslands, na.rm = TRUE),
+    SE_farIslands = SD_farIslands / sqrt(N)
+    
+  ) |> 
+  ungroup()
+D_graph
+```
+
+# Paper materials - Graphs and findings
+
+## Graph-1: Completion Time
+
+```{r}
+G1 <- D_graph |> 
+  ggplot(aes(x = factor(Environment, level=c("Low", "High")), y = MM_Time, shape = Display, group = Display, linetype = Display)) +
+
+  facet_grid(.~OpticalDistance, labeller = labeller(OpticalDistance = 
+                                          c("2" =  "HMD Interface \n Presentation Distance = 2m",
+                                            "10" = "HMD Interface \n Presentation Distance = 10m"))) +
+  
+  geom_point(size = 3, stroke = 1) +
+  
+  geom_line(linewidth = 0.5) +
+
+
+   geom_errorbar(aes(ymax = MM_Time + SE_Time, ymin = MM_Time - SE_Time), linewidth = 0.5, width = .15, alpha = 1, show.legend = FALSE) +
+
+
+  
+  scale_shape_manual(
+    name = "Display Clutter:",
+    values = c("Low" = 1, "High" = 16)
+  ) +
+  scale_linetype_manual(
+    name = "Display Clutter:",
+    values = c("Low" = "solid", "High" = "dashed")
+  ) +
+  
+
+  
+  scale_x_discrete(name = "Environment Clutter", labels(c("Low", "High"))) +
+   scale_y_continuous(limits = c(0, 150), breaks = seq(0, 150, by = 50), name = "Mean Completion Time \n (seconds), ±1 SEM") +
+  
+      ggtitle("Completion Time")+
+  theme(plot.title = element_text(hjust = 0.5, size = 18, face = "bold"), 
+        legend.key.width = unit(0.9, "cm"))
+
+G1
+
+ggsave("graphs/paperTime.png", G1, width = fig_width, height = fig_width * fig_asp, dpi = 800)
+
+```
+
+Findings: Completion time was measured in seconds and is the time it took the participant to go from the starting location to the target. The analysis showed a statistically significant main effect of the environment, (F(1, 23) = 29.85, p \< .05, eta = .08). Environment clutter on average prompted faster completion time when it was high and slowed completion time when it was low. There was a statistically significant main effect of display (F(1, 23) = 38.42, p \< .05, eta = .1). High display clutter on average led to faster completion time.
+
+```{r}
+
+D_sub[D_sub$Environment == "Low",]
+D_sub[D_sub$Environment == "High",]
+
+D_sub[D_sub$Environment == "Low","M_Time"] - D_sub[D_sub$Environment == "High","M_Time"]
+
+sum(D_sub[D_sub$Environment == "Low","M_Time"]) - sum(D_sub[D_sub$Environment == "High","M_Time"])
+
+```
+
+### ANOVA - Time
+
+```{r}
+D_sub
+
+subj_ANOVA_time <- ezANOVA(
+  data = D_sub,
+  dv= M_TimeLog,
+  wid= subj,
+  #detailed = TRUE, 
+  # return_aov = TRUE,
+  within=.(Environment, Display, OpticalDistance))
+subj_ANOVA_time
+
+print(subj_ANOVA_time)
+
+
+library(afex)
+library(effectsize)
+
+# Use the prepared 'dat' dataset from above
+
+model_afex <- afex::aov_ez(
+  id = "subj",
+  dv = "M_TimeLog",
+  data = D_sub,
+  within = c("Environment", "Display", "OpticalDistance"),
+  type = 2
+)
+
+# Generalized eta-squared with 95% CI
+effectsize::eta_squared(
+  model_afex,
+  generalized = TRUE,
+  partial = FALSE,
+  ci = 0.95,
+  alternative = "two.sided"
+)
+
+
+
+
+```
+
+### post-hoc comparisons- bonferroni test
+
+```{r}
+# need the DescTools library to use PostHocTest function
+D_sub
+library(DescTools)
+INDaov <- aov(M_TimeLog ~ Environment*Display*OpticalDistance, data = D_sub)
+summary(INDaov)
+
+# do post hoc comparisons
+PostHocTest(INDaov, which=NULL, "bonferroni") 
+```
+
+## Graph-2: Distance Traveled
+
+```{r}
+G2 <- D_graph |> 
+  ggplot(aes(x = factor(Environment, level=c("Low", "High")), y = MM_DistanceTraveled, shape = Display, group = Display, linetype = Display)) +
+
+    facet_grid(.~OpticalDistance, labeller = labeller(OpticalDistance = 
+                                          c("2" =  "HMD Interface \n Presentation Distance = 2m",
+                                            "10" = "HMD Interface \n Presentation Distance = 10m"))) +
+  
+  geom_point(size = 3, stroke = 1) +
+  
+  geom_line(linewidth = 0.5) +
+
+   geom_errorbar(aes(ymax = MM_DistanceTraveled + SE_DistanceTraveled, ymin = MM_DistanceTraveled - SE_DistanceTraveled), linewidth = 0.5, width = .15, alpha = 1, show.legend = FALSE) +
+
+
+  
+  scale_shape_manual(
+    name = "Display Clutter:",
+    values = c("Low" = 1, "High" = 16)
+  ) +
+  scale_linetype_manual(
+    name = "Display Clutter:",
+    values = c("Low" = "solid", "High" = "dashed")
+  ) +
+  
+
+  
+  scale_x_discrete(name = "Environment Clutter", labels(c("Low", "High"))) +
+   scale_y_continuous(limits = c(400, 650), breaks = seq(400, 650, by = 50), name = "Mean Distance Traveled \n (meters), ±1 SEM")+
+  
+      ggtitle("Distance Travelled")+
+  theme(plot.title = element_text(hjust = 0.5, size = 18, face = "bold"), 
+        legend.key.width = unit(0.9, "cm"))
+
+
+
+G2
+ggsave("graphs/paperDistanceTraveled.png", G2, width = fig_width, height = fig_width * fig_asp, dpi = 800)
+
+```
+
+### ANOVA - Distance Traveled
+
+```{r}
+D_sub
+
+subj_ANOVA_DistanceTraveled <- ezANOVA(
+  data = D_sub,
+  dv= M_DistanceTraveledLog,
+  wid= subj,
+  # detailed = TRUE, 
+  # return_aov = TRUE,
+  within=.(Environment, Display, OpticalDistance))
+subj_ANOVA_DistanceTraveled
+
+print(subj_ANOVA_DistanceTraveled)
+
+
+library(afex)
+library(effectsize)
+
+# Use the prepared 'dat' dataset from above
+
+model_afex <- afex::aov_ez(
+  id = "subj",
+  dv = "M_DistanceTraveledLog",
+  data = D_sub,
+  within = c("Environment", "Display", "OpticalDistance"),
+  type = 2
+)
+
+# Generalized eta-squared with 95% CI
+effectsize::eta_squared(
+  model_afex,
+  generalized = TRUE,
+  partial = FALSE,
+  ci = 0.95,
+  alternative = "two.sided"
+)
+
+
+```
+
+### post-hoc comparisons- bonferroni test
+
+```{r}
+# need the DescTools library to use PostHocTest function
+D_sub
+library(DescTools)
+INDaov <- aov(M_DistanceTraveledLog ~ Environment*Display*OpticalDistance, data = D_sub)
+summary(INDaov)
+
+# do post hoc comparisons
+PostHocTest(INDaov, which=NULL, "bonferroni") 
+```
+
+## Graph-3: Far Proximity (Islands + Obstacles) Entry
+
+```{r}
+G3 <- D_graph |> 
+  ggplot(aes(x = factor(Environment, level=c("Low", "High")), y = MM_farProximity, shape = Display, group = Display, linetype = Display)) +
+
+facet_grid(.~OpticalDistance, labeller = labeller(OpticalDistance = 
+                                          c("2" =  "HMD Interface \n Presentation Distance = 2m",
+                                            "10" = "HMD Interface \n Presentation Distance = 10m"))) +
+  
+  geom_point(size = 3, stroke = 1) +
+  
+  geom_line(linewidth = 0.5) +
+
+   geom_errorbar(aes(ymax = MM_farProximity + SE_farProximity, ymin = MM_farProximity - SE_farProximity), linewidth = 0.5, width = .15, alpha = 1, show.legend = FALSE) +
+
+  scale_shape_manual(
+    name = "Display Clutter:",
+    values = c("Low" = 1, "High" = 16)
+  ) +
+  scale_linetype_manual(
+    name = "Display Clutter:",
+    values = c("Low" = "solid", "High" = "dashed")
+  ) +
+  
+  
+  
+  scale_x_discrete(name = "Environment Clutter") +
+   scale_y_continuous(limits = c(0, 4), breaks = seq(0, 4, by = 1), name = "Mean Proximity Entry \n (count), ±1 SEM")+
+  
+      ggtitle("Proximity Entry (Islands and Obstacles)")+
+  theme(plot.title = element_text(hjust = 0.5, size = 18, face = "bold"), 
+        legend.key.width = unit(0.9, "cm"))
+G3
+ggsave("graphs/paperProximityEntry.png", G3, width = fig_width, height = fig_width * fig_asp, dpi = 800)
+
+```
+
+### ANOVA - Far Proximity (Island + Obstacles) Entry
+
+```{r}
+subj_ANOVA_far <- ezANOVA(
+  data = D_sub,
+  dv= M_farProximityLog,
+  wid= subj,
+  # detailed = TRUE, 
+  # return_aov = TRUE,
+  within=.(Environment, Display, OpticalDistance))
+subj_ANOVA_far
+
+print(subj_ANOVA_far)
+
+library(afex)
+library(effectsize)
+
+model_afex <- afex::aov_ez(
+  id = "subj",
+  dv = "M_farProximityLog",
+  data = D_sub,
+  within = c("Environment", "Display", "OpticalDistance"),
+  type = 2
+)
+
+# Generalized eta-squared with 95% CI
+effectsize::eta_squared(
+  model_afex,
+  generalized = TRUE,
+  partial = FALSE,
+  ci = 0.95,
+  alternative = "two.sided"
+)
+
+```
+
+### post-hoc comparisons- bonferroni test
+
+```{r}
+# need the DescTools library to use PostHocTest function
+D_sub
+library(DescTools)
+INDaov <- aov(M_farProximity ~ Environment*Display*OpticalDistance, data = D_sub)
+summary(INDaov)
+
+# do post hoc comparisons
+PostHocTest(INDaov, which=NULL, "bonferroni") 
+```
+
+## Graph 3.1: Far Obstacle Proximity
+
+```{r}
+D_graph
+G31 <- D_graph |> 
+  ggplot(aes(x = factor(Environment, level=c("Low", "High")), y = MM_farObstacles, shape = Display, group = Display, linetype = Display)) +
+
+facet_grid(.~OpticalDistance, labeller = labeller(OpticalDistance = 
+                                          c("2" =  "HMD Interface \n Presentation Distance = 2m",
+                                            "10" = "HMD Interface \n Presentation Distance = 10m"))) +
+  
+  geom_point(size = 3, stroke = 1) +
+  
+  geom_line(linewidth = 0.5) +
+  
+   geom_errorbar(aes(ymax = MM_farObstacles + SE_farObstacles, ymin = MM_farObstacles - SE_farObstacles), linewidth = 0.5, width = .15, alpha = 1, show.legend = FALSE) +
+
+  scale_shape_manual(
+    name = "Display Clutter:",
+    values = c("Low" = 1, "High" = 16)
+  ) +
+  scale_linetype_manual(
+    name = "Display Clutter:",
+    values = c("Low" = "solid", "High" = "dashed")
+  ) +
+  
+  scale_x_discrete(name = "Environment Clutter") +
+   scale_y_continuous(limits = c(0, 1), breaks = seq(0, 1, by = 0.5), name = "Mean Obstacles Entry \n (count), ±1 SEM") + 
+  
+      ggtitle("Proximity to Obstacles")+
+  theme(plot.title = element_text(hjust = 0.5, size = 18, face = "bold"), 
+        legend.key.width = unit(0.9, "cm"))
+G31
+
+ggsave("graphs/paperObstacles.png", G31, width = fig_width, height = fig_width * fig_asp, dpi = 800)
+
+```
+
+### ANOVA - Obstacle Entry
+
+```{r}
+subj_ANOVA_far <- ezANOVA(
+  data = D_sub,
+  dv= M_farObstaclesLog,
+  wid= subj,
+  # detailed = TRUE, 
+  # return_aov = TRUE,
+  within=.(Environment, Display, OpticalDistance))
+subj_ANOVA_far
+
+print(subj_ANOVA_far)
+
+```
+
+### post-hoc comparisons- bonferroni test
+
+```{r}
+# need the DescTools library to use PostHocTest function
+D_sub
+library(DescTools)
+INDaov <- aov(M_farObstaclesLog ~ Environment*Display*OpticalDistance, data = D_sub)
+summary(INDaov)
+
+# do post hoc comparisons
+PostHocTest(INDaov, which=NULL, "bonferroni") 
+```
+
+## Graph 3.2: Far Island Proximity
+
+```{r}
+
+G32 <- D_graph |> 
+  ggplot(aes(x = factor(Environment, level=c("Low", "High")), y = MM_farIslands, shape = Display, group = Display, linetype = Display)) +
+
+facet_grid(.~OpticalDistance, labeller = labeller(OpticalDistance = 
+                                          c("2" =  "HMD Interface \n Presentation Distance = 2m",
+                                            "10" = "HMD Interface \n Presentation Distance = 10m"))) +
+  
+  geom_point(size = 3, stroke = 1) +
+  
+  geom_line(linewidth = 0.5) +
+  
+  
+   geom_errorbar(aes(ymax = MM_farIslands + SE_farIslands, ymin = MM_farIslands - SE_farIslands), linewidth = 0.5, width = .15, alpha = 1, show.legend = FALSE) +
+
+  scale_shape_manual(
+    name = "Display Clutter:",
+    values = c("Low" = 1, "High" = 16)
+  ) +
+  scale_linetype_manual(
+    name = "Display Clutter:",
+    values = c("Low" = "solid", "High" = "dashed")
+  ) +
+  
+  
+  scale_x_discrete(name = "Environment Clutter") +
+   scale_y_continuous(limits = c(0, 4), breaks = seq(0, 4, by = 1), name = "Mean Islands Entry \n (count), ±1 SEM")+
+  
+      ggtitle("Proximity to Islands")+
+  theme(plot.title = element_text(hjust = 0.5, size = 18, face = "bold"), 
+        legend.key.width = unit(0.9, "cm"))
+G32
+
+
+ggsave("graphs/paperIslands.png", G32, width = fig_width, height = fig_width * fig_asp, dpi = 800)
+```
+
+findings: Island entry takes the information from the proximity entry data and shows only the island information. The analysis of mean island entry showed a statistically significant main effect of environment, (F(1, 23) = 147, p \< .05, eta = .5). Environment clutter, on average, led to closer proximity to hazards when it was high and farther proximity to hazards when it was low. There was a statistically significant main effect of display (F(1, 23) = 53.56, p \< .05, eta = .22). High display clutter, on average, prompted farther proximity to hazards and closer proximity to hazards when it was low. Lastly, there was a statistically significant effect between the two-way interaction of environment and HMD Interface Presentation Distance (F(1, 23) = 6.90, p \< .05, eta = .01). This interaction can be seen in the figure, where high environment clutter were consistently higher especially in the 2m HMD Interface Presentation Distance compared to the 10m HMD Interface Presentation Distance. In addition to these effects, here is the HMD Interface Presentation Distance to help explain the two-way interaction, (F(1, 23) = 0.43, p = .51, eta = .0008).
+
+### ANOVA - Islands Entry
+
+```{r}
+D_sub
+
+subj_ANOVA_far <- ezANOVA(
+  data = D_sub,
+  dv= M_farIslandsLog,
+  wid= subj,
+  # detailed = TRUE, 
+  # return_aov = TRUE,
+  within=.(Environment, Display, OpticalDistance))
+subj_ANOVA_far
+
+print(subj_ANOVA_far)
+
+```
+
+### post-hoc comparisons- bonferroni test
+
+```{r}
+# need the DescTools library to use PostHocTest function
+D_sub
+library(DescTools)
+INDaov <- aov(M_farIslandsLog ~ Environment*Display*OpticalDistance, data = D_sub)
+summary(INDaov)
+
+# do post hoc comparisons
+PostHocTest(INDaov, which=NULL, "bonferroni") 
+```
+
+# \~\~\~\~\~\~\~\~\~\~\~\~\~ 
+
+# Head Tracking data
+
+## Importing the data
+
+```{r}
+# Head tracking data
+
+HT_01_01 <- read.table ( "../ActualData/HeadTracking/HT_01_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_01_02 <- read.table ( "../ActualData/HeadTracking/HT_01_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_02_01 <- read.table ( "../ActualData/HeadTracking/HT_02_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_02_02 <- read.table ( "../ActualData/HeadTracking/HT_02_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_03_01 <- read.table ( "../ActualData/HeadTracking/HT_03_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_03_02 <- read.table ( "../ActualData/HeadTracking/HT_03_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_04_01 <- read.table ( "../ActualData/HeadTracking/HT_04_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_04_02 <- read.table ( "../ActualData/HeadTracking/HT_04_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_05_01 <- read.table ( "../ActualData/HeadTracking/HT_05_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_05_02 <- read.table ( "../ActualData/HeadTracking/HT_05_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_06_01 <- read.table ( "../ActualData/HeadTracking/HT_06_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_06_02 <- read.table ( "../ActualData/HeadTracking/HT_06_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_07_01 <- read.table ( "../ActualData/HeadTracking/HT_07_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_07_02 <- read.table ( "../ActualData/HeadTracking/HT_07_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_08_01 <- read.table ( "../ActualData/HeadTracking/HT_08_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_08_02 <- read.table ( "../ActualData/HeadTracking/HT_08_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_09_01 <- read.table ( "../ActualData/HeadTracking/HT_09_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_09_02 <- read.table ( "../ActualData/HeadTracking/HT_09_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_10_01 <- read.table ( "../ActualData/HeadTracking/HT_10_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_10_02 <- read.table ( "../ActualData/HeadTracking/HT_10_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_11_01 <- read.table ( "../ActualData/HeadTracking/HT_11_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_11_02 <- read.table ( "../ActualData/HeadTracking/HT_11_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_12_01 <- read.table ( "../ActualData/HeadTracking/HT_12_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_12_02 <- read.table ( "../ActualData/HeadTracking/HT_12_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_13_01 <- read.table ( "../ActualData/HeadTracking/HT_13_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_13_02 <- read.table ( "../ActualData/HeadTracking/HT_13_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_14_01 <- read.table ( "../ActualData/HeadTracking/HT_14_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_14_02 <- read.table ( "../ActualData/HeadTracking/HT_14_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_15_01 <- read.table ( "../ActualData/HeadTracking/HT_15_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_15_02 <- read.table ( "../ActualData/HeadTracking/HT_15_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_16_01 <- read.table ( "../ActualData/HeadTracking/HT_16_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_16_02 <- read.table ( "../ActualData/HeadTracking/HT_16_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_17_01 <- read.table ( "../ActualData/HeadTracking/HT_17_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_17_02 <- read.table ( "../ActualData/HeadTracking/HT_17_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_18_01 <- read.table ( "../ActualData/HeadTracking/HT_18_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_18_02 <- read.table ( "../ActualData/HeadTracking/HT_18_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_19_01 <- read.table ( "../ActualData/HeadTracking/HT_19_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_19_02 <- read.table ( "../ActualData/HeadTracking/HT_19_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_20_01 <- read.table ( "../ActualData/HeadTracking/HT_20_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_20_02 <- read.table ( "../ActualData/HeadTracking/HT_20_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_21_01 <- read.table ( "../ActualData/HeadTracking/HT_21_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_21_02 <- read.table ( "../ActualData/HeadTracking/HT_21_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_22_01 <- read.table ( "../ActualData/HeadTracking/HT_22_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_22_02 <- read.table ( "../ActualData/HeadTracking/HT_22_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_23_01 <- read.table ( "../ActualData/HeadTracking/HT_23_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_23_02 <- read.table ( "../ActualData/HeadTracking/HT_23_02.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_24_01 <- read.table ( "../ActualData/HeadTracking/HT_24_01.csv", header = TRUE, sep = ",", fill = TRUE)
+HT_24_02 <- read.table ( "../ActualData/HeadTracking/HT_24_02.csv", header = TRUE, sep = ",", fill = TRUE)
+
+
+head_data <- rbind(HT_01_01, HT_01_02, HT_02_01, HT_02_02, HT_03_01, HT_03_02, HT_04_01, HT_04_02, HT_05_01, HT_05_02, HT_06_01, HT_06_02, HT_07_01, HT_07_02, HT_08_01, HT_08_02, HT_09_01, HT_09_02, HT_10_01, HT_10_02, HT_11_01, HT_11_02, HT_12_01, HT_12_02, HT_13_01, HT_13_02, HT_14_01, HT_14_02, HT_15_01, HT_15_02, HT_16_01, HT_16_02, HT_17_01, HT_17_02, HT_18_01, HT_18_02, HT_19_01, HT_19_02, HT_20_01, HT_20_02, HT_21_01, HT_21_02, HT_22_01, HT_22_02, HT_23_01, HT_23_02, HT_24_01, HT_24_02)
+head_data
+
+```
+
+## Tidy Data
+
+```{r}
+##### Absolute angular distance from centre 
+# These are non-negative scalar values derived from the calibrated angles. They answer 'how far did the participant look from centre?' without regard for direction. Useful for computing gaze excursion and attention demand measures. 
+#
+#    Dist_UpDown    = |Cal_UpDown|  ->  Absolute vertical gaze excursion. Zero when looking at horizon. Increases whether looking up or down. Useful for calculating average gaze excursion across a trial.
+#
+#    Dist_RightLeft = |Cal_RightLeft|  ->  Absolute horizontal gaze excursion. Zero when looking at boat nose. Increases whether looking left or right. Can be summed or averaged to quantify scanning behaviour.  
+
+tidy_head_data <- rename(head_data, subj = UserID, rep = Round, condition = SceneID, VertDeviation = Dist_UpDown, HorizDeviation = Dist_RightLeft, HazardFar = Ev2_HazardFar, IslandFar = Ev4_IslandFar, HitHazard = Ev5_HitHazard, HitIsland = Ev6_HitIsland)
+tidy_head_data
+
+
+```
+
+## Remove Outliers
+
+```{r}
+## Finding Median
+median(tidy_head_data$HorizDeviation)
+
+## What participant was outlier
+tidy_head_data$HorizDeviation[tidy_head_data$HorizDeviation >= 150] # Some data above 165, check if these are outliers
+
+tidy_head_data[which(tidy_head_data$HorizDeviation >= 150),25] = median(tidy_head_data$HorizDeviation)
+
+tidy_head_data$HorizDeviation[tidy_head_data$HorizDeviation >= 150]
+
+
+```
+
+```{r}
+## Finding Median
+median(tidy_head_data$VertDeviation)
+
+## What participant was outlier
+tidy_head_data$VertDeviation[tidy_head_data$VertDeviation >= 20] # Some data above 20, check if these are outliers
+
+tidy_head_data[which(tidy_head_data$VertDeviation >= 20),24] = median(tidy_head_data$VertDeviation)
+
+tidy_head_data$VertDeviation[tidy_head_data$VertDeviation >= 20] # Some data above 20, check if these are outliers
+
+
+```
+
+#Making data tidy
+
+```{r}
+tidy_head_data_main = tidy_head_data %>%
+  select(StepIndex, Timestamp, condition, subj, rep, VertDeviation, HorizDeviation, Boat_Speed, HazardFar, IslandFar, HitHazard, HitIsland) %>%
+  mutate(Environment = if_else(condition >= 5, "High", "Low")) %>%
+  mutate(Display = if_else(condition == 3 | condition == 4 | condition == 7 | condition == 8, "High", "Low")) %>%
+  mutate(OpticalDistance = if_else(condition %% 2 == 0, 10, 2))
+tidy_head_data_main
+
+tidy_head_data_main$condition <- factor( tidy_head_data_main$condition)
+tidy_head_data_main$Environment <- factor( tidy_head_data_main$Environment)
+tidy_head_data_main$Display <- factor( tidy_head_data_main$Display)
+tidy_head_data_main$OpticalDistance <- factor( tidy_head_data_main$OpticalDistance)
+
+
+tidy_head_data_main
+
+```
+
+## Summary Stats: over subject
+
+```{r}
+
+D_sub_head <- tidy_head_data_main |> 
+  group_by(subj, condition, Environment, Display, OpticalDistance) |> 
+  summarize(
+    N = n(),
+    M_HorizDeviation = mean (HorizDeviation, na.rm = TRUE),
+    M_VertDeviation = mean (VertDeviation, na.rm = TRUE),
+    
+  ) |> 
+  ungroup() 
+D_sub_head
+
+
+D_sub_head = D_sub_head %>%
+  mutate(M_HorizDeviationLog = log(M_HorizDeviation)) %>%
+  mutate(M_VertDeviationLog = log(M_VertDeviation)) 
+D_sub_head
+
+```
+
+## Summary Stats
+
+```{r}
+D_graph_head <- D_sub_head |> 
+  group_by(condition, Environment, Display, OpticalDistance) |> 
+  summarize(
+    N = n(),
+
+    
+    MM_HorizDeviation = mean (M_HorizDeviation), # Horiz Deviation
+    SD_HorizDeviation = sd(M_HorizDeviation, na.rm = TRUE),
+    SE_HorizDeviation = SD_HorizDeviation / sqrt(N),
+    
+    
+    MM_VertDeviation = mean (M_VertDeviation), # Horiz Deviation
+    SD_VertDeviation = sd(M_VertDeviation, na.rm = TRUE),
+    SE_VertDeviation = SD_VertDeviation / sqrt(N),
+    
+  ) |> 
+  ungroup()
+D_graph_head
+
+```
+
+# Graph-4: HorizDeviation
+
+```{r}
+G4 <- D_graph_head |> 
+  ggplot(aes(x = factor(Environment, level=c("Low", "High")), y = MM_HorizDeviation, shape = Display, group = Display, linetype = Display)) +
+
+facet_grid(.~OpticalDistance, labeller = labeller(OpticalDistance = 
+                                          c("2" =  "HMD Interface \n Presentation Distance = 2m",
+                                            "10" = "HMD Interface \n Presentation Distance = 10m"))) +
+  
+  geom_point(size = 3, stroke = 1) +
+  
+  geom_line(linewidth = 0.5) +
+  
+
+   geom_errorbar(aes(ymax = MM_HorizDeviation + SE_HorizDeviation, ymin = MM_HorizDeviation - SE_HorizDeviation), linewidth = 0.5, width = .15, alpha = 1, show.legend = FALSE) +
+
+  scale_shape_manual(
+    name = "Display Clutter:",
+    values = c("Low" = 1, "High" = 16)
+  ) +
+  scale_linetype_manual(
+    name = "Display Clutter:",
+    values = c("Low" = "solid", "High" = "dashed")
+  ) +
+  
+  scale_x_discrete(name = "Environment Clutter", labels(c("Low", "High"))) +
+   scale_y_continuous(limits = c(0, 75), breaks = seq(0, 75, by = 15), name = "Mean Absolute Horizontal \n Head Deviation \n (degrees), ±1 SEM") +
+  
+      ggtitle("Horizontal Head Deviation")+
+  theme(plot.title = element_text(hjust = 0.5, size = 18, face = "bold"), 
+        legend.key.width = unit(0.9, "cm"))
+
+G4
+ggsave("graphs/paperHorizDeviation.png", G4, width = fig_width, height = fig_width * fig_asp, dpi = 800)
+
+```
+
+### ANOVA - HorizDeviation
+
+```{r}
+D_sub_head
+
+data_ANOVA_HorizDeviation <- ezANOVA(
+  data = D_sub_head,
+  dv= M_HorizDeviationLog,
+  wid= subj,
+  within=.(Display, OpticalDistance, Environment))
+
+data_ANOVA_HorizDeviation
+
+
+
+library(afex)
+library(effectsize)
+
+# Use the prepared 'dat' dataset from above
+
+model_afex <- afex::aov_ez(
+  id = "subj",
+  dv = "M_HorizDeviationLog",
+  data = D_sub_head,
+  within = c("Environment", "Display", "OpticalDistance"),
+  type = 2
+)
+
+# Generalized eta-squared with 95% CI
+effectsize::eta_squared(
+  model_afex,
+  generalized = TRUE,
+  partial = FALSE,
+  ci = 0.95,
+  alternative = "two.sided"
+)
+
+
+
+library(DescTools)
+
+D_sub_head_fac <- D_sub_head
+HorizDeviationAov <- aov(M_HorizDeviationLog ~ Display*OpticalDistance*Environment, data = D_sub_head_fac)
+summary(HorizDeviationAov)
+
+# do post hoc comparisons
+PostHocTest(HorizDeviationAov, which=NULL, "bonferroni") 
+```

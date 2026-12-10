@@ -1,0 +1,9 @@
+Scene Name,Distance Traveled,Time Taken,Average Speed,Obstacle Details,Island Hits,Near Obstacle,Far Obstacle,Near Island,Far Island,Environment,Display,OpticalDistance,Scene ID,User ID,Round,Obstacle Hits,MentalDemand,PhysicalDemand,TemporalDemand,Performance,Effort,Frustration
+HE_LD_10 6,482.9189,73.48383,500,Spotlight_Prefab Variant(Clone):1,0,1,1,0,5,High,Low,10,6,5,1,1,3,3,8,16,4,1
+HE_LD_02 5,485.0196,63.76907,500,,0,0,0,0,4,High,Low,2,5,5,1,0,3,3,7,17,5,1
+LE_LD_02 1,527.3477,91.48395,500,wooden_box_big001(Clone):1;Wooden_Platform_400x200_01_Prefab Variant(Clone):1,1,2,2,1,2,Low,Low,2,1,5,1,2,6,3,10,10,7,5
+LE_HD_02 3,500.9398,67.74249,500,,0,0,0,0,0,Low,High,2,3,5,1,0,4,3,9,19,6,3
+HE_HD_10 8,467.2069,61.44653,500,Wooden_Platform_400x200_01_Prefab Variant(Clone):1,0,1,1,0,2,High,High,10,8,5,1,1,3,3,8,18,7,2
+LE_LD_10 2,734.5275,107.4301,500,CeilingTubeLight_01_Prefab Variant(Clone):1,0,1,1,0,0,Low,Low,10,2,5,1,1,6,3,12,7,3,9
+HE_HD_02 7,471.0104,61.33875,500,Wooden_Platform_200x100_01_Prefab Variant(Clone):1;log_highpoly(Clone):1;Tokonoma_Step_200x100_01_Prefab Variant(Clone):1,2,3,3,2,2,High,High,2,7,5,1,3,5,2,6,18,7,4
+LE_HD_10 4,521.07,68.15503,500,,0,0,0,0,0,Low,High,10,4,5,1,0,6,2,10,19,7,2
